@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FinanceFlow | Premium Fintech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo"><i data-lucide="zap"></i> Finance<span>Flow</span></div>
+            <nav>
+                <a href="#" class="nav-link active" data-target="view-dashboard"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a href="#" class="nav-link" data-target="view-transactions"><i data-lucide="arrow-left-right"></i> Transações</a>
+                <a href="#" class="nav-link" data-target="view-reports"><i data-lucide="pie-chart"></i> Relatórios</a>
+                <a href="#" class="nav-link" data-target="view-settings"><i data-lucide="settings"></i> Configurações</a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            
+            <section id="view-dashboard" class="view">
+                <header>
+                    <h1 id="welcome-title">Resumo Financeiro</h1>
+                    <p class="user-info-text">Bem-vindo de volta ao seu controle.</p>
+                </header>
+
+                <div class="balance-grid">
+                    <div class="card balance"><p>Saldo Total</p><h2 id="total-balance">R$ 0,00</h2></div>
+                    <div class="card income"><p>Entradas</p><h2 id="total-income">R$ 0,00</h2></div>
+                    <div class="card expense"><p>Saídas</p><h2 id="total-expense">R$ 0,00</h2></div>
+                </div>
+
+                <div class="main-grid">
+                    <div class="card chart-container">
+                        <h3><i data-lucide="bar-chart"></i> Gastos por Categoria</h3>
+                        <div class="canvas-box"><canvas id="financeChart"></canvas></div>
+                    </div>
+                    <div class="card form-container">
+                        <h3><i data-lucide="plus-circle"></i> Nova Transação</h3>
+                        <form id="transaction-form">
+                            <input type="text" id="desc" placeholder="Descrição (ex: Aluguel)" required>
+                            <input type="number" id="amount" placeholder="Valor (ex: 1500)" required>
+                            <select id="category">
+                                <option value="Entrada">Entrada (Ganho)</option>
+                                <option value="Alimentação">Alimentação</option>
+                                <option value="Lazer">Lazer</option>
+                                <option value="Transporte">Transporte</option>
+                                <option value="Saúde">Saúde</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                            <button type="submit" class="btn-add">Confirmar Transação</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-transactions" class="view" style="display: none;">
+                <header><h1>Histórico Completo</h1></header>
+                <div class="card">
+                    <ul id="full-history-list"></ul>
+                </div>
+            </section>
+
+            <section id="view-reports" class="view" style="display: none;">
+                <header><h1>Relatórios</h1></header>
+                <div class="card">
+                    <p style="color: var(--text-dim)">Análise detalhada de performance mensal em desenvolvimento.</p>
+                </div>
+            </section>
+
+            <section id="view-settings" class="view" style="display: none;">
+                <header><h1>Configurações</h1></header>
+                <div class="main-grid">
+                    <div class="card">
+                        <h3><i data-lucide="user"></i> Perfil</h3>
+                        <label>Seu Nome</label>
+                        <input type="text" id="settings-name" placeholder="Digite seu nome">
+                        <button class="btn-add" onclick="saveSettings()">Salvar Alterações</button>
+                    </div>
+                    <div class="card">
+                        <h3><i data-lucide="trash-2"></i> Limpar Dados</h3>
+                        <p style="color: var(--text-dim); margin-bottom: 20px; font-size: 14px;">Isso apagará permanentemente todas as suas transações salvas.</p>
+                        <button class="btn-add" style="background: var(--danger)" onclick="clearData()">Resetar Sistema</button>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
